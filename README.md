@@ -8,10 +8,12 @@ An entry for make.fun's [strongest checkers engine in 4 KB of Python](https://ma
 
 `main.py` is the whole engine, packed with the kit's `makefun compress` from a readable source:
 bitboard move generation (whole-board shifts, compulsory multi-jumps, crowning ends the move),
-negamax alpha-beta with iterative deepening, a transposition table, search on through forced
-captures, and an evaluation of material, advancement, centre, back rank, kings, mobility and
-trading down when ahead. It searches a fixed number of nodes per move, never to a clock, so a
-replay plays the same moves.
+principal-variation alpha-beta with iterative deepening, a transposition table, killer moves,
+late-move reductions for quiet moves, search on through forced captures, and an evaluation whose
+square values for men and kings, back-rank, mobility, trading and king-chase weights were fitted
+to the results of about 2,700 local practice games (logistic least squares). It
+searches a fixed number of nodes per move out of a fixed node bank for the whole run, never to
+a clock, so a replay plays the same moves.
 
 ## Run it
 
